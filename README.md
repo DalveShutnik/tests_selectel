@@ -1,4 +1,9 @@
+Задание 1
+
+https://docs.google.com/spreadsheets/d/1THan2hFaOQiv2dQXTFb2_7Kbpouvh15xxcEXMY_wWZw/edit?usp=sharing
+
 # Автотесты для selectel.ru
+Задание 2
 
 UI-тесты на Playwright + pytest для главной страницы и калькулятора цен Selectel.
 
