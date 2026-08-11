@@ -80,7 +80,16 @@ pytest --headed -v
 │   ├── base_page.py            # Базовый класс страницы
 │   ├── calculator_page.py      # Page Object калькулятора
 │   └── home_page.py            # Page Object главной
-└── tests/
-    ├── test_calculator.py      # Тесты калькулятора
-    └── test_homepage.py        # Тесты главной страницы
+├── tests/
+│   ├── test_calculator.py      # Тесты калькулятора
+│   └── test_homepage.py        # Тесты главной страницы
+└── token-inspector/            # Расширение Chrome для ручного тестирования
 ```
+
+# Token Inspector
+
+Расширение для Chrome, которое показывает прямо в DevTools, какой токен из
+`localStorage` ушёл в каждый сетевой запрос — аккаунта, проекта или неизвестный, —
+и умеет проверять это по правилам («на этих URL всегда должен быть PROJECT»).
+
+Подробности, установка и скриншот таблицы — в [`token-inspector/README.md`](token-inspector/README.md).

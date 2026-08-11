@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Token Inspector</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <button id="btn-record" class="btn" title="Пауза / запись">⏺ Запись</button>
+      <button id="btn-clear" class="btn" title="Очистить список запросов">🗑 Очистить</button>
+      <span class="sep"></span>
+      <input id="filter" class="input" type="search" placeholder="Фильтр по URL…" />
+      <label class="chk"><input type="checkbox" id="only-token" /> только с токеном</label>
+      <label class="chk"><input type="checkbox" id="only-fail" /> только несоответствия</label>
+      <label class="chk"><input type="checkbox" id="reveal" /> показывать токены целиком</label>
+      <span class="sep"></span>
+      <button id="btn-copy" class="btn" title="Скопировать отчёт по видимым запросам">📋 Отчёт</button>
+      <span class="spacer"></span>
+      <span id="counters" class="counters"></span>
+    </header>
+
+    <main class="layout">
+      <section class="requests">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th class="col-time">Время</th>
+              <th class="col-method">Метод</th>
+              <th class="col-status">Код</th>
+              <th class="col-url">URL</th>
+              <th class="col-token">Токен</th>
+              <th class="col-where">Где</th>
+              <th class="col-verdict">Проверка</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty">
+          Запросов пока нет. Открой вкладку с приложением и поработай в интерфейсе — запросы появятся здесь.
+        </p>
+      </section>
+
+      <aside class="sidebar">
+        <nav class="tabs">
+          <button class="tab is-active" data-tab="tokens">Токены</button>
+          <button class="tab" data-tab="rules">Правила</button>
+        </nav>
+
+        <div class="tab-body" data-panel="tokens">
+          <div class="row-actions">
+            <button id="btn-refresh" class="btn btn-sm">↻ Перечитать хранилище</button>
+            <button id="btn-add-token" class="btn btn-sm" title="Добавить токен вручную (например, из httpOnly-cookie)">+ вручную</button>
+          </div>
+          <form id="manual-form" class="manual-form" hidden>
+            <input id="manual-value" class="input" type="text" placeholder="значение токена" />
+            <input id="manual-label" class="input" type="text" placeholder="ярлык, например ACCOUNT" />
+            <button class="btn btn-sm" type="submit">Добавить</button>
+          </form>
+          <p id="tokens-error" class="error" hidden></p>
+          <div id="tokens"></div>
+        </div>
+
+        <div class="tab-body" data-panel="rules" hidden>
+          <p class="hint">
+            Правило говорит, какой токен ожидается для запросов, подходящих под шаблон URL.
+            Шаблон — подстрока или регулярка вида <code>/api\/v\d+\/projects/i</code>.
+            Срабатывает первое подходящее правило.
+          </p>
+          <div class="row-actions">
+            <button id="btn-add-rule" class="btn btn-sm">+ Правило</button>
+          </div>
+          <div id="rules"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="detail" class="detail" hidden></section>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
